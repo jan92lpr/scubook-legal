@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datenschutzerklärung – Tauchlogbuch</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+  <header class="site">
+    <div class="title">Tauchlogbuch</div>
+  </header>
+
+  <a class="back-link" href="index.html">&larr; Übersicht</a>
+
+  <h1>Datenschutzerklärung</h1>
+  <p class="stand">Stand: September 2026</p>
+
+  <section>
+    <h2>1. Verantwortlicher</h2>
+    <p>Verantwortlich für die Datenverarbeitung im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:</p>
+    <address class="address">
+      Jan-Eric Leipner<br>
+      Sauerskampweg 3<br>
+      34346 Hann. Münden<br>
+      Deutschland<br>
+      E-Mail: <a href="mailto:info@leipner.net">info@leipner.net</a>
+    </address>
+  </section>
+
+  <section>
+    <h2>2. Grundprinzip: lokale Speicherung, kein eigener Server</h2>
+    <p>Tauchlogbuch hat keine eigene Server-Infrastruktur und keine Nutzerkonten beim Entwickler. Alle Tauchgangsdaten, die du in der App einträgst, werden zunächst ausschließlich lokal auf deinem Gerät in einer Datenbank gespeichert. Der Entwickler hat ohne dein aktives Zutun (z.&nbsp;B. Kontaktaufnahme, Aktivierung von Cloud-Sync oder des KI-Logbuch-Scanners) keinerlei Zugriff auf diese Daten.</p>
+  </section>
+
+  <section>
+    <h2>3. Welche Daten die App lokal auf deinem Gerät speichert</h2>
+    <ul>
+      <li>Tauchgangsdaten: Datum/Uhrzeit, Tiefen- und Zeitprofile, Wasser- und Oberflächentemperatur, Sichtweite, Gewicht, Anzugtyp, Notizen, Flaschengröße und Druckwerte</li>
+      <li>Tauchplätze: Name, Notizen, GPS-Koordinaten</li>
+      <li>Tauchpartner: Name, Notizen, Foto, Tauchstempel-Bild, Unterschrift, Telefonnummer, E-Mail-Adresse</li>
+      <li>Ausrüstung: Bezeichnung, Kategorie, Notizen</li>
+      <li>API-Schlüssel für den optionalen KI-Logbuch-Scanner, verschlüsselt im systemeigenen Schlüsselbund (iOS Keychain bzw. Android EncryptedSharedPreferences) abgelegt</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. Berechtigungen, die die App anfragt</h2>
+    <ul>
+      <li>Bluetooth: um Tauchgänge direkt von einem gekoppelten Tauchcomputer auszulesen. Die Kommunikation erfolgt ausschließlich lokal zwischen deinem Smartphone/Tablet und dem Tauchcomputer, ohne Internetverbindung.</li>
+      <li>Kamera: um Fotos von Tauchpartnern, Tauchstempeln oder Papierlogbuchseiten (für den KI-Scanner) aufzunehmen.</li>
+      <li>Fotobibliothek: um bereits vorhandene Fotos für dieselben Zwecke auszuwählen.</li>
+      <li>Standort ("bei Nutzung der App"): um beim Anlegen eines neuen Tauchplatzes deinen aktuellen Standort als Koordinatenvorschlag zu übernehmen. Wird nur bei aktivem Tippen auf den entsprechenden Button abgefragt, nicht im Hintergrund.</li>
+    </ul>
+    <p>Rechtsgrundlage für die genannten Zugriffe ist deine im jeweiligen Moment über den Systemdialog von iOS/Android erteilte Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst jede Berechtigung jederzeit in den Geräteeinstellungen widerrufen.</p>
+  </section>
+
+  <section>
+    <h2>5. Datenverarbeitung durch Dritte bei Nutzung einzelner Funktionen</h2>
+    <p>Die folgenden Funktionen sind optional und werden nur aktiv, wenn du sie selbst nutzt.</p>
+
+    <h3>5.1 Kartenansicht und Ortssuche (OpenStreetMap)</h3>
+    <p>Beim Anzeigen der Kartenansicht lädt die App Kartenkacheln von tile.openstreetmap.org. Bei der Ortssuche bzw. der automatischen Namensfindung für Koordinaten wird eine Anfrage an nominatim.openstreetmap.org gesendet (Suchtext bzw. Koordinaten, dabei zwangsläufig deine IP-Adresse). Betreiber: OpenStreetMap Foundation. Es wird kein eigener API-Schlüssel verwendet; Details zur Verarbeitung durch OpenStreetMap findest du in dessen Datenschutzerklärung.</p>
+
+    <h3>5.2 KI-Logbuch-Scanner (optional, eigener API-Schlüssel)</h3>
+    <p>Wenn du ein Foto einer Papierlogbuchseite per KI auslesen lässt, wird dieses Foto direkt von deinem Gerät an den von dir gewählten Anbieter übertragen – Google (Gemini), Anthropic (Claude) oder OpenAI (ChatGPT) – unter Verwendung deines eigenen, bei diesem Anbieter erstellten API-Schlüssels. Die App betreibt hierfür keinen eigenen Server und leitet die Anfrage nicht um. Das Foto kann personenbezogene Daten enthalten (z.&nbsp;B. handschriftlich genannte Namen von Tauchpartnern, sichtbare Gesichter). Es gelten die Datenschutzbestimmungen des jeweils gewählten Anbieters; da du die Anfrage über dein eigenes Konto stellst, bist du gegenüber diesem Anbieter rechtlich in erster Linie selbst der Verantwortliche.</p>
+
+    <h3>5.3 Cloud-Synchronisation (optional)</h3>
+    <p>Aktivierst du die Cloud-Synchronisation, wird dein gesamter lokaler Datenbestand (Tauchgänge, Tauchplätze, Tauchpartner inkl. Fotos, Ausrüstung) über eine gesicherte Verbindung in deinen eigenen Cloud-Speicher hochgeladen:</p>
+    <ul>
+      <li>Google Drive: Es wird ausschließlich der für andere Apps unsichtbare App-Datenordner (appData-Bereich) deines Google-Kontos genutzt; die Anmeldung erfolgt über Google Sign-In.</li>
+      <li>iCloud (für iOS vorgesehen, aktuell noch nicht aktiv): analog über deinen eigenen iCloud-Account.</li>
+    </ul>
+    <p>Google bzw. Apple wird hierbei als Auftragsverarbeiter tätig. Der Entwickler hat keinen eigenen Zugriff auf diese Cloud-Daten. Details findest du in den Datenschutzerklärungen von Google bzw. Apple.</p>
+
+    <h3>5.4 Bluetooth-Tauchcomputer-Import und Dateiimport</h3>
+    <p>Der Import von Tauchgängen per Bluetooth (über die Bibliothek libdivecomputer) sowie der Import von Export-Dateien (Suunto-App-JSON, FIT, Diving-Log-UDDF, SSI-CSV) erfolgt vollständig lokal auf deinem Gerät, ohne Internetverbindung und ohne Beteiligung Dritter.</p>
+
+    <h3>5.5 Teilen-Funktion und SSI-QR-Code</h3>
+    <p>Beim Export als PDF, als Story-Bild oder als SSI-kompatiblem QR-Code (zum Einscannen in der MySSI-App) entscheidest du im System-Teilen-Dialog selbst, an welche App oder welchen Kontakt die Datei weitergegeben wird. Die App überträgt hierbei nichts automatisch von sich aus.</p>
+  </section>
+
+  <section>
+    <h2>6. Keine Analyse-, Tracking- oder Werbedienste</h2>
+    <p>Tauchlogbuch enthält keine Analyse- (z.&nbsp;B. Google Analytics, Firebase Analytics), Tracking-, Crash-Reporting- oder Werbe-SDKs Dritter. Es findet keine Auswertung deines Nutzungsverhaltens zu Marketing- oder Analysezwecken statt.</p>
+  </section>
+
+  <section>
+    <h2>7. Speicherdauer und Löschung</h2>
+    <p>Deine Daten bleiben so lange lokal gespeichert, bis du sie in der App selbst löschst oder die App deinstallierst. Beim Löschen eines Datensatzes markiert die App ihn intern zunächst als gelöscht ("Tombstone"), damit eine aktive Cloud-Synchronisation die Löschung auch auf deinen anderen Geräten nachvollziehen kann. Der Datensatz wird dadurch sofort aus allen Ansichten der App entfernt und nach erfolgreicher Synchronisation bzw. spätestens bei Deinstallation endgültig gelöscht.</p>
+  </section>
+
+  <section>
+    <h2>8. Daten von Tauchpartnern (Dritten)</h2>
+    <p>Wenn du in der App Kontaktdaten, Fotos, Stempel oder Unterschriften deiner Tauchpartner hinterlegst, verarbeitest du damit personenbezogene Daten Dritter. Bitte stelle sicher, dass du hierzu berechtigt bist bzw. deine Tauchpartner informierst – insbesondere bevor du diese Daten über den KI-Logbuch-Scanner an einen externen KI-Anbieter sendest oder per Cloud-Sync in deinen eigenen Cloud-Speicher hochlädst.</p>
+  </section>
+
+  <section>
+    <h2>9. Deine Rechte</h2>
+    <p>Dir stehen nach der DSGVO folgende Rechte zu: Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) sowie Widerspruch gegen die Verarbeitung (Art. 21). Da alle Daten primär lokal auf deinem Gerät liegen, kannst du die meisten dieser Rechte direkt in der App selbst wahrnehmen (Ansehen, Bearbeiten, Löschen, Export als Backup-Datei). Für darüber hinausgehende Anfragen wende dich an: <a href="mailto:info@leipner.net">info@leipner.net</a>. Du hast außerdem das Recht, dich bei einer Datenschutzaufsichtsbehörde zu beschweren.</p>
+  </section>
+
+  <section>
+    <h2>10. Geplante In-App-Käufe</h2>
+    <p>Tauchlogbuch ist aktuell vollständig kostenlos. Es ist geplant, künftig optionale kostenpflichtige Inhalte (In-App-Käufe) anzubieten. Sobald diese Funktion eingeführt wird, gilt zusätzlich Folgendes:</p>
+    <ul>
+      <li>Der Kaufvorgang selbst läuft ausschließlich über die jeweilige Plattform (Apple App Store bzw. Google Play Store) über deren Bezahlsystem (StoreKit bzw. Google Play Billing).</li>
+      <li>Zahlungsdaten (z.&nbsp;B. Kreditkartendaten) werden ausschließlich von Apple bzw. Google verarbeitet. Weder der Entwickler noch die App selbst erhalten, sehen oder speichern diese Daten zu irgendeinem Zeitpunkt.</li>
+      <li>Gespeichert wird lediglich der Kaufstatus (z.&nbsp;B. „Zusatzfunktion freigeschaltet“) – lokal auf deinem Gerät bzw. verknüpft mit deinem Apple-/Google-Konto, damit du den Kauf über „Käufe wiederherstellen“ auf weiteren eigenen Geräten erneut freischalten kannst.</li>
+      <li>Für Rückerstattungen und Rechnungsfragen ist ausschließlich Apple bzw. Google zuständig.</li>
+    </ul>
+    <p>Dieser Abschnitt wird konkretisiert, sobald die Funktion tatsächlich zur Verfügung steht.</p>
+  </section>
+
+  <section>
+    <h2>11. Änderungen dieser Datenschutzerklärung</h2>
+    <p>Diese Datenschutzerklärung wird angepasst, wenn sich der Funktionsumfang der App ändert (z.&nbsp;B. bei Einführung von In-App-Käufen oder Aktivierung von iCloud-Sync). Die jeweils aktuelle Fassung findest du in der App unter Einstellungen → Info sowie auf dieser Seite.</p>
+  </section>
+
+  <footer class="site">
+    Tauchlogbuch — Jan-Eric Leipner — <a href="mailto:info@leipner.net">info@leipner.net</a>
+  </footer>
+</div>
+</body>
+</html>
