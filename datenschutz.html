@@ -37,7 +37,7 @@
   <section>
     <h2>3. Welche Daten die App lokal auf deinem Gerät speichert</h2>
     <ul>
-      <li>Tauchgangsdaten: Datum/Uhrzeit, Tiefen- und Zeitprofile, Wasser- und Oberflächentemperatur, Sichtweite, Gewicht, Anzugtyp, Notizen, Flaschengröße und Druckwerte, sowie optional je verknüpftem Tauchpartner ein Tauchstempel-Foto für genau diesen Tauchgang (kein bei allen Tauchgängen wiederverwendetes Bild)</li>
+      <li>Tauchgangsdaten: Datum/Uhrzeit, Tiefen- und Zeitprofile, Wasser- und Oberflächentemperatur, Sichtweite, Gewicht, Anzugtyp, Notizen, Flaschengröße und Druckwerte, sowie optional je verknüpftem Tauchpartner ein Tauchstempel-Foto für genau diesen Tauchgang (kein bei allen Tauchgängen wiederverwendetes Bild) und, falls digital bestätigt (siehe Abschnitt 5.6), die vom Tauchpartner beim Bestätigen verwendete E-Mail-Adresse sowie der Bestätigungszeitpunkt</li>
       <li>Tauchplätze: Name, Notizen, GPS-Koordinaten</li>
       <li>Tauchpartner: Name, Notizen, Foto, Telefonnummer, E-Mail-Adresse</li>
       <li>Ausrüstung: Bezeichnung, Kategorie, Notizen</li>
@@ -80,6 +80,13 @@
 
     <h3>5.5 Teilen-Funktion und SSI-QR-Code</h3>
     <p>Beim Export als PDF, als Story-Bild oder als SSI-kompatiblem QR-Code (zum Einscannen in der MySSI-App) entscheidest du im System-Teilen-Dialog selbst, an welche App oder welchen Kontakt die Datei weitergegeben wird. Die App überträgt hierbei nichts automatisch von sich aus.</p>
+
+    <h3>5.6 Digitale Tauchpartner-Bestätigung (optional)</h3>
+    <p>Auf Wunsch kannst du einen Tauchpartner per Link (z.&nbsp;B. über WhatsApp) bitten, einen gemeinsamen Tauchgang digital zu bestätigen. Der Link enthält dabei ausschließlich Tauchgang-Metadaten (Ort, Datum, Tiefe, Dauer, Wassertemperatur) sowie optional deinen eigenen Namen – keine Kontaktdaten deines Tauchpartners. Öffnet dein Tauchpartner den Link, meldet er sich auf einer separaten, öffentlichen Webseite (<a href="https://jan92lpr.github.io/logbuchapp-verify/">jan92lpr.github.io/logbuchapp-verify</a>, gehostet über GitHub Pages) mit seinem eigenen Google-Konto an. Ein von uns betriebener Cloudflare Worker (tauchlogbuch-verify) prüft dieses Google-Konto serverseitig, signiert daraufhin die vom Google-Konto deines Tauchpartners bestätigte E-Mail-Adresse zusammen mit dem Zeitstempel kryptografisch und speichert diese Bestätigung – inklusive eines optional vom Tauchpartner mitgeschickten Stempel-Fotos – für maximal 30 Tage bei Cloudflare (Workers KV) zwischen. Die App ruft diese Bestätigung anschließend ab, prüft die Signatur lokal auf deinem Gerät und löscht den Eintrag bei Cloudflare danach automatisch (spätestens nach Ablauf der 30 Tage ohnehin automatisch). Ziehst du eine Anfrage zurück, wird der Bestätigungslink beim Worker sofort ungültig gemacht.</p>
+    <p>Bei dieser Funktion werden also personenbezogene Daten deines Tauchpartners (dessen bei Google hinterlegte E-Mail-Adresse, optional ein Foto) durch Google (Anmeldung) und Cloudflare (Signierung, kurzzeitige Zwischenspeicherung) verarbeitet. Nutze diese Funktion nur, wenn dein Tauchpartner damit einverstanden ist.</p>
+
+    <h3>5.7 „Problem melden“-Funktion (optional)</h3>
+    <p>Tritt beim Bluetooth-Import eines Tauchcomputers ein Fehler auf, kannst du über „Problem melden“ einen vorausgefüllten E-Mail-Entwurf (App-Version, Plattform, Fehlertext/-code) an info@leipner.net öffnen lassen. Die App verschickt dabei nichts automatisch – du siehst und bestätigst die E-Mail immer zuerst selbst in deiner eigenen Mail-App, bevor sie versendet wird.</p>
   </section>
 
   <section>
@@ -94,7 +101,7 @@
 
   <section>
     <h2>8. Daten von Tauchpartnern (Dritten)</h2>
-    <p>Wenn du in der App Kontaktdaten, Fotos oder Tauchstempel deiner Tauchpartner hinterlegst, verarbeitest du damit personenbezogene Daten Dritter. Bitte stelle sicher, dass du hierzu berechtigt bist bzw. deine Tauchpartner informierst – insbesondere bevor du diese Daten über den KI-Logbuch-Scanner an einen externen KI-Anbieter sendest oder per Cloud-Sync in deinen eigenen Cloud-Speicher hochlädst.</p>
+    <p>Wenn du in der App Kontaktdaten, Fotos oder Tauchstempel deiner Tauchpartner hinterlegst, verarbeitest du damit personenbezogene Daten Dritter. Bitte stelle sicher, dass du hierzu berechtigt bist bzw. deine Tauchpartner informierst – insbesondere bevor du diese Daten über den KI-Logbuch-Scanner an einen externen KI-Anbieter sendest, per Cloud-Sync in deinen eigenen Cloud-Speicher hochlädst oder eine digitale Bestätigungsanfrage an sie verschickst (siehe Abschnitt 5.6).</p>
   </section>
 
   <section>
