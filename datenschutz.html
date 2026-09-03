@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Datenschutzerklärung – Tauchlogbuch</title>
+<title>Datenschutzerklärung – Scubook</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="page">
   <header class="site">
-    <div class="title">Tauchlogbuch</div>
+    <div class="title">Scubook</div>
   </header>
 
   <a class="back-link" href="index.html">&larr; Übersicht</a>
@@ -31,7 +31,7 @@
 
   <section>
     <h2>2. Grundprinzip: lokale Speicherung, kein eigener Server</h2>
-    <p>Tauchlogbuch hat keine eigene Server-Infrastruktur und keine Nutzerkonten beim Entwickler. Alle Tauchgangsdaten, die du in der App einträgst, werden zunächst ausschließlich lokal auf deinem Gerät in einer Datenbank gespeichert. Der Entwickler hat ohne dein aktives Zutun (z.&nbsp;B. Kontaktaufnahme, Aktivierung von Cloud-Sync oder des KI-Logbuch-Scanners) keinerlei Zugriff auf diese Daten.</p>
+    <p>Scubook hat keine eigene Server-Infrastruktur und keine Nutzerkonten beim Entwickler. Alle Tauchgangsdaten, die du in der App einträgst, werden zunächst ausschließlich lokal auf deinem Gerät in einer Datenbank gespeichert. Der Entwickler hat ohne dein aktives Zutun (z.&nbsp;B. Kontaktaufnahme, Aktivierung von Cloud-Sync oder des KI-Logbuch-Scanners) keinerlei Zugriff auf diese Daten.</p>
   </section>
 
   <section>
@@ -82,7 +82,7 @@
     <p>Beim Export als PDF, als Story-Bild oder als SSI-kompatiblem QR-Code (zum Einscannen in der MySSI-App) entscheidest du im System-Teilen-Dialog selbst, an welche App oder welchen Kontakt die Datei weitergegeben wird. Die App überträgt hierbei nichts automatisch von sich aus.</p>
 
     <h3>5.6 Digitale Tauchpartner-Bestätigung (optional)</h3>
-    <p>Auf Wunsch kannst du einen Tauchpartner per Link (z.&nbsp;B. über WhatsApp) bitten, einen gemeinsamen Tauchgang digital zu bestätigen. Der Link enthält dabei ausschließlich Tauchgang-Metadaten (Ort, Datum, Tiefe, Dauer, Wassertemperatur) sowie optional deinen eigenen Namen – keine Kontaktdaten deines Tauchpartners. Öffnet dein Tauchpartner den Link, meldet er sich auf einer separaten, öffentlichen Webseite (<a href="https://jan92lpr.github.io/logbuchapp-verify/">jan92lpr.github.io/logbuchapp-verify</a>, gehostet über GitHub Pages) mit seinem eigenen Google-Konto an. Ein von uns betriebener Cloudflare Worker (tauchlogbuch-verify) prüft dieses Google-Konto serverseitig, signiert daraufhin die vom Google-Konto deines Tauchpartners bestätigte E-Mail-Adresse zusammen mit dem Zeitstempel kryptografisch und speichert diese Bestätigung – inklusive eines optional vom Tauchpartner mitgeschickten Stempel-Fotos – für maximal 30 Tage bei Cloudflare (Workers KV) zwischen. Die App ruft diese Bestätigung anschließend ab, prüft die Signatur lokal auf deinem Gerät und löscht den Eintrag bei Cloudflare danach automatisch (spätestens nach Ablauf der 30 Tage ohnehin automatisch). Ziehst du eine Anfrage zurück, wird der Bestätigungslink beim Worker sofort ungültig gemacht.</p>
+    <p>Auf Wunsch kannst du einen Tauchpartner per Link (z.&nbsp;B. über WhatsApp) bitten, einen gemeinsamen Tauchgang digital zu bestätigen. Der Link enthält dabei ausschließlich Tauchgang-Metadaten (Ort, Datum, Tiefe, Dauer, Wassertemperatur) sowie optional deinen eigenen Namen – keine Kontaktdaten deines Tauchpartners. Öffnet dein Tauchpartner den Link, meldet er sich auf einer separaten, öffentlichen Webseite (<a href="https://jan92lpr.github.io/scubook-verify/">jan92lpr.github.io/scubook-verify</a>, gehostet über GitHub Pages) mit seinem eigenen Google-Konto an. Ein von uns betriebener Cloudflare Worker (scubook-verify) prüft dieses Google-Konto serverseitig, signiert daraufhin die vom Google-Konto deines Tauchpartners bestätigte E-Mail-Adresse zusammen mit dem Zeitstempel kryptografisch und speichert diese Bestätigung – inklusive eines optional vom Tauchpartner mitgeschickten Stempel-Fotos – für maximal 30 Tage bei Cloudflare (Workers KV) zwischen. Die App ruft diese Bestätigung anschließend ab, prüft die Signatur lokal auf deinem Gerät und löscht den Eintrag bei Cloudflare danach automatisch (spätestens nach Ablauf der 30 Tage ohnehin automatisch). Ziehst du eine Anfrage zurück, wird der Bestätigungslink beim Worker sofort ungültig gemacht.</p>
     <p>Bei dieser Funktion werden also personenbezogene Daten deines Tauchpartners (dessen bei Google hinterlegte E-Mail-Adresse, optional ein Foto) durch Google (Anmeldung) und Cloudflare (Signierung, kurzzeitige Zwischenspeicherung) verarbeitet. Nutze diese Funktion nur, wenn dein Tauchpartner damit einverstanden ist.</p>
 
     <h3>5.7 „Problem melden“-Funktion (optional)</h3>
@@ -91,7 +91,7 @@
 
   <section>
     <h2>6. Keine Analyse-, Tracking- oder Werbedienste</h2>
-    <p>Tauchlogbuch enthält keine Analyse- (z.&nbsp;B. Google Analytics, Firebase Analytics), Tracking-, Crash-Reporting- oder Werbe-SDKs Dritter. Es findet keine Auswertung deines Nutzungsverhaltens zu Marketing- oder Analysezwecken statt.</p>
+    <p>Scubook enthält keine Analyse- (z.&nbsp;B. Google Analytics, Firebase Analytics), Tracking-, Crash-Reporting- oder Werbe-SDKs Dritter. Es findet keine Auswertung deines Nutzungsverhaltens zu Marketing- oder Analysezwecken statt.</p>
   </section>
 
   <section>
@@ -111,7 +111,7 @@
 
   <section>
     <h2>10. Geplante In-App-Käufe</h2>
-    <p>Tauchlogbuch ist aktuell vollständig kostenlos. Es ist geplant, künftig optionale kostenpflichtige Inhalte (In-App-Käufe) anzubieten. Sobald diese Funktion eingeführt wird, gilt zusätzlich Folgendes:</p>
+    <p>Scubook ist aktuell vollständig kostenlos. Es ist geplant, künftig optionale kostenpflichtige Inhalte (In-App-Käufe) anzubieten. Sobald diese Funktion eingeführt wird, gilt zusätzlich Folgendes:</p>
     <ul>
       <li>Der Kaufvorgang selbst läuft ausschließlich über die jeweilige Plattform (Apple App Store bzw. Google Play Store) über deren Bezahlsystem (StoreKit bzw. Google Play Billing).</li>
       <li>Zahlungsdaten (z.&nbsp;B. Kreditkartendaten) werden ausschließlich von Apple bzw. Google verarbeitet. Weder der Entwickler noch die App selbst erhalten, sehen oder speichern diese Daten zu irgendeinem Zeitpunkt.</li>
@@ -127,7 +127,7 @@
   </section>
 
   <footer class="site">
-    Tauchlogbuch — Jan-Eric Leipner — <a href="mailto:info@leipner.net">info@leipner.net</a>
+    Scubook — Jan-Eric Leipner — <a href="mailto:info@leipner.net">info@leipner.net</a>
   </footer>
 </div>
 </body>
