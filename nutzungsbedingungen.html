@@ -71,7 +71,7 @@
 
   <section>
     <h2>7. Verfügbarkeit und Änderungen der App</h2>
-    <p>Da die App keine eigene Server-Infrastruktur voraussetzt, funktionieren die Kernfunktionen (Erfassung, lokale Anzeige) auch ohne Internetverbindung. Optionale Funktionen (Kartenansicht, KI-Scanner, Cloud-Sync) benötigen eine Internetverbindung und die Verfügbarkeit der jeweiligen Drittanbieter (OpenStreetMap, KI-Anbieter, Google/Apple) – hierauf hat der Entwickler keinen Einfluss. Funktionsumfang und Design der App können mit künftigen Updates angepasst werden.</p>
+    <p>Da die App keine eigene Server-Infrastruktur voraussetzt, funktionieren die Kernfunktionen (Erfassung, lokale Anzeige) auch ohne Internetverbindung. Optionale Funktionen (Kartenansicht, KI-Scanner, Cloud-Sync, digitale Tauchpartner-Bestätigung) benötigen eine Internetverbindung und die Verfügbarkeit der jeweiligen Drittanbieter (Geoapify, OpenStreetMap, KI-Anbieter, Google/Apple, Cloudflare) – hierauf hat der Entwickler keinen Einfluss. Funktionsumfang und Design der App können mit künftigen Updates angepasst werden.</p>
   </section>
 
   <section>
@@ -85,9 +85,10 @@
     <ul>
       <li>Scuba Schools International (SSI) bzw. die MySSI-App – der von der App erzeugte QR-Code ist lediglich technisch mit dem von SSI genutzten Format kompatibel („SSI-kompatibel“),</li>
       <li>die Hersteller unterstützter Tauchcomputer (u.&nbsp;a. Suunto, Cressi, Mares sowie weitere, in der App als „experimentell“ gekennzeichnete Marken) – das Auslesen per Bluetooth erfolgt über die quelloffene Bibliothek libdivecomputer, nicht über eine offizielle Anbindung der Hersteller. Der .fit-Dateiimport (u.&nbsp;a. Garmin) ist ein separates, offenes Dateiformat und ebenfalls keine offizielle Anbindung,</li>
-      <li>Diving Log (UDDF-Format-Import/-Export),</li>
-      <li>OpenStreetMap bzw. dessen Nominatim-Dienst (Kartenanzeige und Ortssuche),</li>
-      <li>Google (Gemini, Google Drive, Google Sign-In), Anthropic (Claude) und OpenAI (ChatGPT).</li>
+      <li>Diving Log (UDDF-Format-Import),</li>
+      <li>Geoapify (Kartenkacheln) sowie OpenStreetMap bzw. dessen Nominatim-Dienst (Kartendaten und Ortssuche),</li>
+      <li>Google (Gemini, Google Drive, Google Sign-In), Anthropic (Claude) und OpenAI (ChatGPT),</li>
+      <li>Cloudflare (Worker zur digitalen Tauchpartner-Bestätigung) sowie GitHub Pages (Bestätigungs-Webseite).</li>
     </ul>
     <p>Alle genannten Namen sind Marken der jeweiligen Inhaber. Da das Auslesen von Tauchcomputern, der Datei-Import/-Export sowie die Kartenanzeige von Formaten, Protokollen und Diensten abhängen, die nicht vom Entwickler kontrolliert werden und sich jederzeit ändern können, wird keine Gewähr für dauerhafte Kompatibilität, Vollständigkeit oder Fehlerfreiheit dieser Funktionen übernommen.</p>
   </section>

@@ -49,7 +49,7 @@
   <section>
     <h2>4. Berechtigungen, die die App anfragt</h2>
     <ul>
-      <li>Bluetooth: um Tauchgänge direkt von einem gekoppelten Tauchcomputer auszulesen. Die Kommunikation erfolgt ausschließlich lokal zwischen deinem Smartphone/Tablet und dem Tauchcomputer, ohne Internetverbindung.</li>
+      <li>Bluetooth: um Tauchgänge direkt von einem gekoppelten Tauchcomputer auszulesen. Die Kommunikation erfolgt ausschließlich lokal zwischen deinem Smartphone/Tablet und dem Tauchcomputer, ohne Internetverbindung. Auf iOS läuft eine bereits laufende Übertragung auch kurzzeitig im Hintergrund weiter (z.&nbsp;B. wenn du zwischenzeitlich eine andere App öffnest), damit sie nicht durch das Betriebssystem abgebrochen wird – auch dabei werden keine Daten an Dritte oder ins Internet übertragen.</li>
       <li>Kamera: um Fotos von Tauchpartnern, Tauchstempeln oder Papierlogbuchseiten (für den KI-Scanner) aufzunehmen.</li>
       <li>Fotobibliothek: um bereits vorhandene Fotos für dieselben Zwecke auszuwählen.</li>
       <li>Standort ("bei Nutzung der App"): um beim Anlegen eines neuen Tauchplatzes deinen aktuellen Standort als Koordinatenvorschlag zu übernehmen. Wird nur bei aktivem Tippen auf den entsprechenden Button abgefragt, nicht im Hintergrund.</li>
@@ -61,14 +61,14 @@
     <h2>5. Datenverarbeitung durch Dritte bei Nutzung einzelner Funktionen</h2>
     <p>Die folgenden Funktionen sind optional und werden nur aktiv, wenn du sie selbst nutzt.</p>
 
-    <h3>5.1 Kartenansicht und Ortssuche (OpenStreetMap)</h3>
-    <p>Beim Anzeigen der Kartenansicht lädt die App Kartenkacheln von tile.openstreetmap.org. Bei der Ortssuche bzw. der automatischen Namensfindung für Koordinaten wird eine Anfrage an nominatim.openstreetmap.org gesendet (Suchtext bzw. Koordinaten, dabei zwangsläufig deine IP-Adresse). Betreiber: OpenStreetMap Foundation. Es wird kein eigener API-Schlüssel verwendet; Details zur Verarbeitung durch OpenStreetMap findest du in dessen Datenschutzerklärung.</p>
+    <h3>5.1 Kartenansicht und Ortssuche (Geoapify, OpenStreetMap)</h3>
+    <p>Beim Anzeigen einer Kartenansicht (Tauchplatz-Details, sowie optional als dezenter Hintergrund in den Tauchgangs-Karten der Logbuch-Übersicht, in den Einstellungen unter &bdquo;Darstellung&ldquo; abschaltbar) lädt die App Kartenkacheln über den Kartendienst Geoapify GmbH, der wiederum Kartendaten von OpenStreetMap verwendet. Dabei wird zwangsläufig deine IP-Adresse an Geoapify übertragen; ein App-seitig eingebetteter API-Schlüssel identifiziert dabei nur die App selbst gegenüber Geoapify, nicht dich persönlich. Geladene Kartenkacheln werden zur Wiederverwendung lokal auf deinem Gerät zwischengespeichert, damit derselbe Ort nicht wiederholt neu geladen werden muss. Details zur Verarbeitung durch Geoapify findest du in dessen Datenschutzerklärung (geoapify.com). Bei der Ortssuche bzw. der automatischen Namensfindung für Koordinaten wird weiterhin eine Anfrage direkt an nominatim.openstreetmap.org gesendet (Suchtext bzw. Koordinaten, dabei zwangsläufig deine IP-Adresse). Betreiber: OpenStreetMap Foundation; Details zur Verarbeitung durch OpenStreetMap findest du in dessen Datenschutzerklärung.</p>
 
-    <h3>5.2 KI-Logbuch-Scanner (optional, eigener API-Schlüssel)</h3>
-    <p>Wenn du ein Foto einer Papierlogbuchseite per KI auslesen lässt, wird dieses Foto direkt von deinem Gerät an den von dir gewählten Anbieter übertragen – Google (Gemini), Anthropic (Claude) oder OpenAI (ChatGPT) – unter Verwendung deines eigenen, bei diesem Anbieter erstellten API-Schlüssels. Die App betreibt hierfür keinen eigenen Server und leitet die Anfrage nicht um. Das Foto kann personenbezogene Daten enthalten (z.&nbsp;B. handschriftlich genannte Namen von Tauchpartnern, sichtbare Gesichter). Es gelten die Datenschutzbestimmungen des jeweils gewählten Anbieters; da du die Anfrage über dein eigenes Konto stellst, bist du gegenüber diesem Anbieter rechtlich in erster Linie selbst der Verantwortliche.</p>
+    <h3>5.2 KI-Logbuch-Scanner und KI-Brevet-Erkennung (optional, eigener API-Schlüssel)</h3>
+    <p>Wenn du ein Foto einer Papierlogbuchseite ODER eines Tauchsport-Brevets (Zertifikat, z.&nbsp;B. beim Anlegen eines Brevet-Eintrags über &bdquo;Bezeichnung, Organisation &amp; Datum per KI ausfüllen&ldquo;) per KI auslesen lässt, wird dieses Foto direkt von deinem Gerät an den von dir gewählten Anbieter übertragen – Google (Gemini), Anthropic (Claude) oder OpenAI (ChatGPT) – unter Verwendung deines eigenen, bei diesem Anbieter erstellten API-Schlüssels. Die App betreibt hierfür keinen eigenen Server und leitet die Anfrage nicht um. Das Foto kann personenbezogene Daten enthalten (z.&nbsp;B. handschriftlich genannte Namen von Tauchpartnern, sichtbare Gesichter, oder – bei einem Brevet-Foto – deinen vollständigen Namen und deine Zertifikatsnummer). Es gelten die Datenschutzbestimmungen des jeweils gewählten Anbieters; da du die Anfrage über dein eigenes Konto stellst, bist du gegenüber diesem Anbieter rechtlich in erster Linie selbst der Verantwortliche.</p>
 
     <h3>5.3 Cloud-Synchronisation (optional)</h3>
-    <p>Aktivierst du die Cloud-Synchronisation, wird dein gesamter lokaler Datenbestand (Tauchgänge, Tauchplätze, Tauchpartner inkl. Fotos, Ausrüstung) über eine gesicherte Verbindung in deinen eigenen Cloud-Speicher hochgeladen:</p>
+    <p>Aktivierst du die Cloud-Synchronisation, wird dein gesamter lokaler Datenbestand (Tauchgänge, Tauchplätze, Tauchpartner inkl. Fotos, Ausrüstung, Brevets inkl. Zertifikatsfoto bzw. -PDF) über eine gesicherte Verbindung in deinen eigenen Cloud-Speicher hochgeladen:</p>
     <ul>
       <li>Google Drive: Es wird ausschließlich der für andere Apps unsichtbare App-Datenordner (appData-Bereich) deines Google-Kontos genutzt; die Anmeldung erfolgt über Google Sign-In.</li>
       <li>iCloud (für iOS vorgesehen, aktuell noch nicht aktiv): analog über deinen eigenen iCloud-Account.</li>
@@ -96,7 +96,7 @@
 
   <section>
     <h2>7. Speicherdauer und Löschung</h2>
-    <p>Deine Daten bleiben so lange lokal gespeichert, bis du sie in der App selbst löschst oder die App deinstallierst. Beim Löschen eines Datensatzes markiert die App ihn intern zunächst als gelöscht ("Tombstone"), damit eine aktive Cloud-Synchronisation die Löschung auch auf deinen anderen Geräten nachvollziehen kann. Der Datensatz wird dadurch sofort aus allen Ansichten der App entfernt und nach erfolgreicher Synchronisation bzw. spätestens bei Deinstallation endgültig gelöscht.</p>
+    <p>Deine Daten bleiben so lange lokal gespeichert, bis du sie in der App selbst löschst oder die App deinstallierst. Beim Löschen eines Datensatzes markiert die App ihn intern als gelöscht ("Tombstone") und entfernt ihn sofort aus allen Ansichten der App. Aus technischen Gründen (damit eine aktive Cloud-Synchronisation die Löschung auch auf deinen anderen Geräten nachvollziehen kann, und eine geräteübergreifende Unterscheidung zwischen "war nie vorhanden" und "wurde gelöscht" möglich bleibt) verbleibt der Datensatz dabei als interner, nicht mehr angezeigter Tombstone in der lokalen Datenbank auf jedem Gerät, statt sofort technisch entfernt zu werden. Vollständig entfernt wird er erst bei Deinstallation der App.</p>
   </section>
 
   <section>
