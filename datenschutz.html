@@ -95,7 +95,7 @@
     <ul>
       <li>euren Namen und, sofern in deinem Profil erlaubt, Foto und Brevet; Änderungen werden automatisch nachgereicht</li>
       <li>Bestätigungsanfragen: Ordnest du einem Tauchgang einen verbundenen Buddy zu, erhält er automatisch Tauchplatz (Name und Koordinaten), Datum, Uhrzeit, Dauer, maximale und durchschnittliche Tiefe sowie Wassertemperatur. Notizen, Tauchprofil, Flaschen- und Bleiangaben werden nicht übertragen.</li>
-      <li>die Antwort (bestätigt oder abgelehnt)</li>
+      <li>die Antwort (bestätigt oder abgelehnt); bestätigst du einen Tauchgang, gilt er auch in deinem Logbuch als vom anfragenden Buddy bestätigt, sobald er dort mit ihm eingetragen ist</li>
     </ul>
     <p>Die Nachrichten laufen über ein von uns betriebenes Postfach bei Cloudflare (Worker scubook-buddy). Sie sind Ende-zu-Ende verschlüsselt: Nur die beiden verbundenen Geräte können sie lesen, weder wir noch Cloudflare. Im Postfach sichtbar sind lediglich zufällig erzeugte Postfachadressen, öffentliche Schlüssel, Größe und Zeitpunkt einer Nachricht; bei jedem Abruf wird zwangsläufig deine IP-Adresse an Cloudflare übertragen. Nachrichten werden nach dem Abholen gelöscht, spätestens nach 30 Tagen. Ein Postfach wird gelöscht, sobald du deine letzte Verbindung trennst, spätestens nach 400 Tagen ohne Nutzung.</p>
     <p>Die Einladungsseite (jan92lpr.github.io/scubook-verify, gehostet über GitHub Pages) zeigt nur deinen Namen und öffnet die App; die Angaben aus dem Link verarbeitet allein der Browser, sie werden nicht an GitHub übertragen. Beim Aufruf der Seite erhält GitHub die IP-Adresse.</p>
